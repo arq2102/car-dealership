@@ -11,7 +11,15 @@ export type Car = {
   fuel: Fuel
   engine: string
   transmission: string
-  description: string
+  description?: string
 }
 
 export type SortKey = 'default' | 'price-asc' | 'price-desc' | 'year-desc' | 'mileage-asc'
+
+export type WorkDay = {
+  day: string
+  // «в понедельник», «во вторник» ... нужно для фразы «откроемся в ...»
+  when: string
+  open: string | null
+  close: string | null
+}

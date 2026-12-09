@@ -329,6 +329,145 @@ body {
   cursor: default;
 }
 
+/* ---------- Header ---------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #0f172a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.brand {
+  padding: 14px 0;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-links a {
+  padding: 14px 0 12px;
+  border-bottom: 2px solid transparent;
+  color: #cbd5e1;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+.nav-links a.active {
+  border-bottom-color: #f59e0b;
+  color: #fff;
+}
+
+/* ---------- Hours page ---------- */
+
+.page-title {
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+.page-subtitle {
+  margin: 0 0 20px;
+  color: #666;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-open {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-closed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.hours-table {
+  width: 100%;
+  max-width: 520px;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.hours-row th,
+.hours-row td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #eef0f4;
+  text-align: left;
+}
+
+.hours-row:last-child th,
+.hours-row:last-child td {
+  border-bottom: none;
+}
+
+.hours-row th {
+  font-weight: 500;
+}
+
+.hours-row td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours-row.today {
+  background: #fff7e6;
+  font-weight: 700;
+}
+
+.hours-row.today th {
+  font-weight: 700;
+}
+
+.today-label {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #1a1a1a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (min-width: 640px) {
