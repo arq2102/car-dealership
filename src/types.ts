@@ -5,5 +5,5 @@ export type Car = {
   year: number
   price: number
   mileage: number
-  emoji: string
+  image: string
 }

@@ -7,7 +7,12 @@ type Props = {
 export default function CarCard({ car }: Props) {
   return (
     <article className="card">
-      <div className="card-image">{car.emoji}</div>
+      <img
+        className="card-image"
+        src={car.image}
+        alt={`${car.brand} ${car.model}`}
+        loading="lazy"
+      />
       <div className="card-body">
         <h2>
           {car.brand} {car.model}
