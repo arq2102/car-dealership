@@ -2,7 +2,8 @@ import { useCallback, useState } from 'react'
 import { cars } from '../data/cars'
 import type { Car, SortKey } from '../types'
 import Hero from './Hero'
-import CarCard from './CarCard'
+import Section from './Section'
+import CarList from './CarList'
 import CarFilter from './CarFilter'
 import CarControls from './CarControls'
 import CarModal from './CarModal'
@@ -17,6 +18,9 @@ const sorters: Record<SortKey, ((a: Car, b: Car) => number) | null> = {
 
 const brands = [...new Set(cars.map((car) => car.brand))]
 const minPrice = Math.min(...cars.map((car) => car.price))
+
+// Порог для раздела «Дороже 50 млн». Цены в данных указаны в долларах.
+const EXPENSIVE_FROM = 50_000_000
 
 export default function HomePage() {
   const [brand, setBrand] = useState<string | null>(null)
@@ -46,15 +50,30 @@ export default function HomePage() {
           onQueryChange={setQuery}
           onSortChange={setSort}
         />
-        {visibleCars.length === 0 ? (
-          <p className="empty">Ничего не найдено. Попробуйте изменить запрос.</p>
-        ) : (
-          <div className="grid">
-            {visibleCars.map((car) => (
-              <CarCard key={car.id} car={car} onSelect={setSelectedCar} />
-            ))}
-          </div>
-        )}
+
+        <Section title="Новинки">
+          <CarList
+            cars={visibleCars.filter((car) => car.isNew)}
+            emptyText="Новинок не найдено."
+            onSelect={setSelectedCar}
+          />
+        </Section>
+
+        <Section title="Все машины">
+          <CarList
+            cars={visibleCars}
+            emptyText="Ничего не найдено. Попробуйте изменить запрос."
+            onSelect={setSelectedCar}
+          />
+        </Section>
+
+        <Section title={`Дороже ${EXPENSIVE_FROM / 1_000_000} млн`}>
+          <CarList
+            cars={visibleCars.filter((car) => car.price > EXPENSIVE_FROM)}
+            emptyText="Пока нет таких машин."
+            onSelect={setSelectedCar}
+          />
+        </Section>
       </main>
       {selectedCar && <CarModal key={selectedCar.id} car={selectedCar} onClose={closeModal} />}
     </>

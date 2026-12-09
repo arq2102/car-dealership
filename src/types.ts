@@ -8,6 +8,7 @@ export type Car = {
   price: number
   mileage: number
   image: string
+  isNew: boolean
   fuel: Fuel
   engine: string
   transmission: string

@@ -203,9 +203,23 @@ body {
   padding: 16px;
 }
 
-.card-body h2 {
+.card-body h3 {
   margin: 0 0 4px;
   font-size: 20px;
+}
+
+.section {
+  margin-top: 28px;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+
+.section .empty {
+  padding: 8px 0;
+  text-align: left;
 }
 
 .card-meta {

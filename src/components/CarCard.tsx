@@ -7,7 +7,7 @@ type Props = {
 
 export default function CarCard({ car, onSelect }: Props) {
   const badges: string[] = []
-  if (car.year >= 2022) badges.push('Новинка')
+  if (car.isNew) badges.push('Новинка')
   if (car.fuel === 'Электро') badges.push('Электро')
 
   return (
@@ -39,9 +39,9 @@ export default function CarCard({ car, onSelect }: Props) {
         </div>
       </div>
       <div className="card-body">
-        <h2>
+        <h3>
           {car.brand} {car.model}
-        </h2>
+        </h3>
         <p className="card-meta">
           {car.year} · {car.mileage.toLocaleString('en-US')} km · {car.fuel}
         </p>
